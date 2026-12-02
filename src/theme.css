@@ -1,0 +1,121 @@
+/* =========================================================
+   PROJECT: SINGULARITY — design tokens
+   ========================================================= */
+body {
+  --sg-void: #05040a;
+  --sg-deep: #0a0814;
+  --sg-panel: rgba(18, 14, 34, 0.55);
+  --sg-panel-strong: rgba(20, 16, 38, 0.78);
+  --sg-line: rgba(196, 181, 253, 0.14);
+  --sg-line-strong: rgba(196, 181, 253, 0.28);
+  --sg-text: #ece9f7;
+  --sg-text-dim: #a29fb8;
+  --sg-text-faint: #6f6b85;
+  --sg-violet: #8b5cf6;
+  --sg-lavender: #c4b5fd;
+  --sg-blue: #7c9cff;
+  --sg-trading: #8b5cf6;
+  --sg-gym: #ef4444;
+  --sg-school: #7dd3fc;
+  --sg-music: #e879f9;
+  --sg-radius: 14px;
+  --sg-radius-sm: 9px;
+  --sg-blur: 18px;
+  --sg-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  --sg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sg-fast: 160ms;
+  --sg-slow: 900ms;
+  --sg-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --sg-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --sg-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+.singularity-view { padding: 0 !important; overflow: hidden !important; background: #020107; }
+
+/* =========================================================
+   GLOBAL THEME  (body.singularity-theme, dark mode)
+   ========================================================= */
+.theme-dark.singularity-theme {
+  --background-primary: #08070f;
+  --background-primary-alt: #0c0a17;
+  --background-secondary: #0b0916;
+  --background-secondary-alt: #100d1f;
+  --background-modifier-border: rgba(196, 181, 253, 0.12);
+  --background-modifier-hover: rgba(196, 181, 253, 0.06);
+  --background-modifier-form-field: rgba(255, 255, 255, 0.04);
+  --text-normal: #e6e3f2;
+  --text-muted: #a29fb8;
+  --text-faint: #6f6b85;
+  --text-accent: #b9a6ff;
+  --text-accent-hover: #d4c8ff;
+  --interactive-accent: #7c5cf0;
+  --interactive-accent-hover: #8f72ff;
+  --color-accent: #8b5cf6;
+  --link-color: #b9a6ff;
+  --link-unresolved-color: #6f6b85;
+  --tag-color: #c4b5fd;
+  --tag-background: rgba(139, 92, 246, 0.12);
+  --tag-border-color: rgba(139, 92, 246, 0.25);
+  --h1-color: #f3f0ff;
+  --h2-color: #e4ddff;
+  --h3-color: #cfc4ff;
+  --h4-color: #b9a6ff;
+  --font-interface-theme: var(--sg-font);
+  --font-text-theme: var(--sg-font);
+  --font-monospace-theme: var(--sg-mono);
+  --h1-weight: 650;
+  --h2-weight: 600;
+  --table-border-color: rgba(196, 181, 253, 0.1);
+  --table-header-background: rgba(139, 92, 246, 0.07);
+  --blockquote-border-color: #7c5cf0;
+  --checkbox-color: #8b5cf6;
+  --hr-color: rgba(196, 181, 253, 0.12);
+  --graph-node: #c4b5fd;
+  --graph-node-focused: #ffffff;
+  --graph-line: rgba(196, 181, 253, 0.18);
+}
+
+/* Subtle deep-space backdrop behind notes */
+.theme-dark.singularity-theme .workspace-leaf-content[data-type="markdown"] .view-content {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(91, 33, 182, 0.13), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(30, 64, 175, 0.12), transparent 60%),
+    var(--background-primary);
+}
+
+/* Headings */
+.singularity-theme .markdown-rendered h1, .singularity-theme .HyperMD-header-1 { letter-spacing: -0.015em; }
+.singularity-theme .markdown-rendered h1 {
+  padding-bottom: .35em; border-bottom: 1px solid var(--background-modifier-border);
+}
+.singularity-theme .markdown-rendered h2 { letter-spacing: -0.005em; margin-top: 1.6em; }
+
+/* Glass callouts */
+.theme-dark.singularity-theme .callout {
+  background: rgba(20, 16, 38, 0.55);
+  border: 1px solid rgba(var(--callout-color), 0.22);
+  border-left: 2px solid rgba(var(--callout-color), 0.85);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.theme-dark.singularity-theme .callout-title { letter-spacing: .01em; }
+
+/* Tables */
+.singularity-theme .markdown-rendered table { border-radius: 10px; overflow: hidden; border-collapse: separate; border-spacing: 0; border: 1px solid var(--table-border-color); }
+.singularity-theme .markdown-rendered th { font-size: .78em; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+
+/* Bases embeds */
+.theme-dark.singularity-theme .bases-view, .theme-dark.singularity-theme .internal-embed.bases-embed {
+  border-radius: 12px;
+}
+
+/* Planet accents via `cssclasses` */
+.singularity-theme .planet-trading { --text-accent: #a78bfa; --h1-color: #ddd0ff; --callout-default: 139, 92, 246; }
+.singularity-theme .planet-gym { --text-accent: #f87171; --h1-color: #ffd4cc; --h2-color: #fecaca; --interactive-accent: #dc2626; --checkbox-color: #ef4444; }
+.singularity-theme .planet-school { --text-accent: #7dd3fc; --h1-color: #e0f2fe; --h2-color: #bae6fd; --interactive-accent: #0284c7; --checkbox-color: #38bdf8; }
+.singularity-theme .planet-music { --text-accent: #f0abfc; --h1-color: #fae8ff; --h2-color: #f5d0fe; --interactive-accent: #c026d3; --checkbox-color: #e879f9; }
+.singularity-theme .planet-trading h1, .singularity-theme .planet-gym h1, .singularity-theme .planet-school h1, .singularity-theme .planet-music h1 {
+  text-shadow: 0 0 28px color-mix(in srgb, var(--text-accent) 35%, transparent);
+}
+

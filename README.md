@@ -1,44 +1,27 @@
-# Singularity for Obsidian
+# Singularity for Obsidian: The Living Universe
 
-A cinematic home screen for an Obsidian vault: a real-time black hole (WebGL shader with gravitational lensing, a rotating accretion disk, and a photon ring), four orbiting planets that open your dashboards, a glass navigation interface, and a deep-space theme for all notes.
+Open your vault through **The Origin**, a living cosmic formation painted in real time. Tap its core and you plunge through a portal into **your mind**: a 3D universe where every note is a glowing particle, every [[link]] is a line of light, and your major subjects are atoms.
 
-Works on **iPad, iPhone, Mac, and Windows**. It doesn't need a server, an account, or an internet connection.
+- **Five atoms:** Crypto, Gym, School, Music, and The Beginning (the centre, where new thoughts are born).
+- **Real data:** particles are your notes and lines are your resolved links. It updates as you write.
+- **Stable positions:** each note always appears in the same place.
+- **Interface:** search, breadcrumbs, details panel with backlinks, minimap, zoom, a command palette (⌘K) and **+ Thought** quick capture.
+- **iPad-first:** touch to orbit, pinch to zoom, two-finger pan, a bottom sheet on narrow screens, and Reduce Motion support.
 
 ## Install on iPad (BRAT)
+1. **Settings › Community plugins:** turn off Restricted mode, then Browse › **BRAT** › Install › Enable.
+2. **BRAT › Add beta plugin:** `https://github.com/sycariooo09-arch/sigularity-obsidian`
+3. Turn on **Singularity**, and set **Appearance** to Dark.
 
-1. In Obsidian: **Settings › Community plugins** › turn off Restricted mode › **Browse** › search **BRAT** › Install › Enable.
-2. **Settings › BRAT › Add beta plugin** › paste `https://github.com/sycariooo09-arch/sigularity-obsidian` › **Add plugin**.
-3. **Settings › Community plugins** › turn on **Singularity**.
-4. **Settings › Appearance** › set the base color scheme to **Dark**.
-
-## What it does
-
-| Feature | How |
-|---|---|
-| Black hole home | Opens on startup. Ribbon icon 🪐 or the command "Open Singularity". |
-| Enter The Core | Tap the black hole. |
-| Land on a planet | Tap Trading, Gym, School, or Music. |
-| Sidebar | ☰ button: every planet and system. |
-| Search | The search bar opens Obsidian's quick switcher. |
-| Command palette | ⌘ button. |
-| Quick capture | + button, or the command "Quick capture to Inbox". Saves to the `Inbox` note. |
-| Widgets | ◫ button: date, recent activity, system status. |
-| Return from any note | Command "Open Singularity", or a link `[🌌 Universe](obsidian://singularity)`. |
-| Theme | Deep-space colors, glass callouts, and planet accents through `cssclasses: [planet-trading]` (or gym, school, music). |
-| Battery | Animation runs at about 30 fps, pauses in the background, and freezes when Reduce Motion is on. |
-
-Settings let you change which note each planet opens, the render quality, and motion.
+## Atoms
+A note joins an atom when its path contains the atom's folder text (Settings), or when its properties say `atom: crypto | gym | school | music | beginning`. Everything else lives in The Beginning. **+ Thought** saves a new note to `The Beginning/`.
 
 ## Develop
-
 ```
 npm install
-npm run build   # type-check + bundle main.js
-npm test        # headless browser tests of the home screen (needs Playwright)
+npm run build   # type-check, then bundle main.js and styles.css
+npm test        # build the browser prototype and run headless tests
 ```
+`src/universe/` holds the experience (origin.ts = entrance shader, mind.ts = Three.js universe, app.ts = interface). `src/main.ts` connects it to Obsidian. `proto/` builds the same code into a standalone page for design review.
 
-`src/home.ts` is the home screen (no Obsidian dependency, so it's testable in a browser via `test/index.html`). `src/main.ts` connects it to Obsidian. `src/shader.ts` is the black hole.
-
-## Releases
-
-BRAT installs from GitHub **releases**. Each release (tag = version in `manifest.json`) must attach `main.js`, `manifest.json`, and `styles.css`. The workflow in `.github/workflows/release.yml` does this automatically when a version tag is pushed.
+Releases are built by `.github/workflows/release.yml` when a version tag is pushed. Each release attaches `main.js`, `manifest.json` and `styles.css`.

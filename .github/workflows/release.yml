@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: npx tsc --noEmit && node -e "import('esbuild').then(e=>e.build({entryPoints:['src/main.ts'],bundle:true,external:['obsidian','electron','@codemirror/*','@lezer/*'],format:'cjs',target:'es2018',minify:true,outfile:'main.js'}))"
+      - run: npm run build
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "${GITHUB_REF_NAME}" main.js manifest.json styles.css --title "${GITHUB_REF_NAME}" --notes "Singularity ${GITHUB_REF_NAME}"

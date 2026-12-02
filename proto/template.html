@@ -1,0 +1,79 @@
+<title>Singularity Living Universe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a private, cinematic entrance to someone's mind
+   IDEA a supernova remnant you fall into, then a neural galaxy of real notes
+   PICTURE the whole screen: live shader nebula, then a 3D universe
+   COLOUR void black, magenta energy, gold filaments, electric blue, cyan accents
+   TYPE Sora + JetBrains Mono
+   LAYOUT full-bleed scene; glass chrome floats at the edges; phone gets a bottom sheet */
+html,body{height:100%;margin:0;background:#020107;color-scheme:dark;overflow:hidden}
+#app{position:fixed;inset:0}
+/*CSS*/
+.d-pill{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:60;font:500 12px/1 Sora,system-ui,sans-serif;color:#f4eefc;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,214,245,.18);background:rgba(12,8,24,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer}
+.u-in-mind ~ .d-pill,body:has(.u-in-mind) .d-pill{display:none}
+.d-wrap{position:fixed;inset:0;z-index:80;display:none;background:rgba(2,1,7,.6);overflow:auto;padding:max(4vh,16px) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.d-wrap.is-open{display:block}
+.d-card{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,40px);border-radius:20px;background:rgba(12,8,24,.92);border:1px solid rgba(255,214,245,.14);color:#e9e2f5;font:15.5px/1.6 Sora,system-ui,sans-serif;-webkit-user-select:text;user-select:text}
+.d-card h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;color:#fff}
+.d-card h2{font-size:17px;margin:28px 0 8px;color:#fff}
+.d-card p,.d-card li{color:#c9bfdc;margin:6px 0}
+.d-card ul{padding-left:20px;margin:6px 0}
+.d-card b{color:#fff;font-weight:600}
+.d-tag{display:inline-block;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;padding:4px 7px;border-radius:6px;margin-right:6px}
+.d-real{background:rgba(60,220,160,.15);color:#7ff0c4}
+.d-next{background:rgba(255,194,77,.15);color:#ffd27a}
+.d-idea{background:rgba(240,77,255,.15);color:#ff9cf5}
+.d-close{position:sticky;top:0;float:right;font:500 13px Sora,system-ui;color:#fff;padding:8px 12px;border-radius:9px;border:1px solid rgba(255,214,245,.2);background:rgba(255,255,255,.06);cursor:pointer}
+.d-keys{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:14px}
+.d-keys code{font:12px "JetBrains Mono",monospace;color:#fff;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:5px}
+@media (max-width:600px){.d-keys{grid-template-columns:1fr}}
+</style>
+
+<div id="app"></div>
+<button class="d-pill" data-design>Design notes</button>
+
+<div class="d-wrap" id="design" role="dialog" aria-label="Design notes">
+  <div class="d-card">
+    <button class="d-close">Close</button>
+    <h1>The Living Universe</h1>
+    <p>A design prototype for Project Singularity. The particles and links you see are built from a snapshot of your real SINGULARITY notes, but only their titles and links. In the Obsidian plugin it reads your live vault.</p>
+
+    <h2>How it works</h2>
+    <ul>
+      <li><b>The Origin.</b> The entrance, painted live in the colours of your reference image: a supernova-like shell of gold filaments, magenta energy, a blue rim and cyan wisps, with diffraction-spike stars. Tap the bright core and it pulses, swirls, pulls the stars into streaks, whites out, and drops you into your mind.</li>
+      <li><b>The Mind.</b> A 3D universe. Five atoms (Crypto, Gym, School, Music, The Beginning) each have a nucleus, orbiting electron shells and a gas cloud in their own colours.</li>
+      <li><b>Notes are particles.</b> Each note glows around its atom. It's bigger when it's longer or better connected, and it sits in the same spot every time.</li>
+      <li><b>Links are real.</b> Every line is a real [[wiki link]] in your notes, and light pulses travel along them. A note that links into another atom drifts toward it, so the bridges between your worlds are visible.</li>
+      <li><b>The Beginning</b> sits at the centre. Any note that isn't in another atom lives here: new thoughts, ideas, and for now your Core notes like About Me and Goals.</li>
+    </ul>
+
+    <h2>Try it</h2>
+    <div class="d-keys">
+      <span>Drag</span><span>Orbit the universe. Two fingers pinch to zoom and drag to pan.</span>
+      <span>Tap an atom or a particle</span><span>The camera flies to it and the panel shows its notes, links and backlinks.</span>
+      <span>+ Thought</span><span>A new particle is born in The Beginning.</span>
+      <span>Keyboard</span><span><code>1</code>–<code>5</code> atoms · <code>/</code> search · <code>N</code> new thought · <code>⌘K</code> commands · <code>Esc</code> back out</span>
+    </div>
+
+    <h2>What's real, what's next</h2>
+    <p><span class="d-tag d-real">BUILT</span>The Origin, the plunge, the 3D mind, atoms, particles from your notes, real links, search, breadcrumbs, the details panel with backlinks, minimap, zoom, quick capture, command palette, the phone layout, and Reduce Motion support.</p>
+    <p><span class="d-tag d-next">PLUGIN</span>Opening real notes, saving captured thoughts as files, the live vault updating as you write, and assigning atoms by folder or an <code>atom:</code> property.</p>
+
+    <h2>Ideas to make it extraordinary</h2>
+    <ul>
+      <li><span class="d-tag d-idea">IDEA</span><b>Atoms are born.</b> When five or more thoughts in The Beginning share a tag, a new atom forms with its own colour, born in a small supernova.</li>
+      <li><span class="d-tag d-idea">IDEA</span><b>Big Bang replay.</b> A timeline slider that rebuilds your universe note by note, from the day it started to today.</li>
+      <li><span class="d-tag d-idea">IDEA</span><b>Gravity = attention.</b> Notes you open often glow brighter; forgotten ones slowly dim and drift outward.</li>
+      <li><span class="d-tag d-idea">IDEA</span><b>Constellations.</b> Save a path through notes, like "my trading system," as a named constellation you can fly along.</li>
+      <li><span class="d-tag d-idea">IDEA</span><b>A sixth core: You.</b> About Me, Goals and Preferences as a nucleus at the very centre that every atom orbits.</li>
+    </ul>
+
+    <h2>In Obsidian</h2>
+    <p>This replaces the black hole home screen in the Singularity plugin. Your notes stay normal Markdown files, and the universe only reads them. The same code runs in this page and in the plugin, rendered with WebGL through Three.js. It works on your iPad, and if 3D isn't available it falls back to a flat view.</p>
+  </div>
+</div>
+
+<script>/*JS*/</script>

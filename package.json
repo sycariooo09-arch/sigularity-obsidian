@@ -1,15 +1,18 @@
 {
   "name": "singularity-obsidian",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "build": "tsc --noEmit && node esbuild.config.mjs production",
-    "test": "node test/run.cjs"
+    "proto": "node proto/snapshot.mjs \"$VAULT\" proto/vault.json && node proto/build.mjs",
+    "test": "node proto/build.mjs && node proto/run.cjs /tmp"
   },
   "devDependencies": {
     "@types/node": "^20",
+    "@types/three": "^0.170.0",
     "esbuild": "0.24.2",
     "obsidian": "1.8.7",
+    "three": "^0.170.0",
     "typescript": "5.6.3"
   }
 }
