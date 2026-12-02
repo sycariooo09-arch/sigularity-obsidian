@@ -1,7 +1,10 @@
 name: Release
+# Builds the plugin and publishes a GitHub release (used by BRAT) whenever main has a version
+# in manifest.json that doesn't have a release yet.
 on:
   push:
-    tags: ["*"]
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -14,6 +17,13 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npm run build
-      - env:
+      - name: Publish release if this version is new
+        env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" main.js manifest.json styles.css --title "${GITHUB_REF_NAME}" --notes "Singularity ${GITHUB_REF_NAME}"
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists; nothing to do."
+          else
+            gh release create "$VERSION" main.js manifest.json styles.css --target "$GITHUB_SHA" --title "$VERSION" --notes "Singularity $VERSION"
+          fi
