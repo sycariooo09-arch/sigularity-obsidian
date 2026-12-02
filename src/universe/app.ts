@@ -3,7 +3,19 @@ import { Origin } from "./origin";
 import { Mind, Selection } from "./mind";
 import { ATOMS, AtomId, Graph, NoteNode, UniverseHost, atomById } from "./types";
 
-function h<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", parent?: HTMLElement, text?: string) {
+/** Obsidian restyles every real <button>, so tappable things are divs with role="button". */
+export function tap(cls = "", parent?: HTMLElement, text?: string): HTMLElement {
+  const e = document.createElement("div");
+  e.setAttribute("role", "button");
+  e.tabIndex = 0;
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  parent?.appendChild(e);
+  return e;
+}
+
+function h<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", parent?: HTMLElement, text?: string): HTMLElementTagNameMap[K] {
+  if (tag === "button") return tap(cls, parent, text) as unknown as HTMLElementTagNameMap[K];
   const e = document.createElement(tag);
   if (cls) e.className = cls;
   if (text !== undefined) e.textContent = text;
@@ -45,6 +57,10 @@ export class UniverseApp {
     this.ro.observe(this.root);
     // keys only act while the universe has focus (so typing elsewhere in Obsidian is never hijacked)
     this.root.tabIndex = -1;
+    this.root.addEventListener("keydown", (e) => {
+      const t = e.target as HTMLElement;
+      if ((e.key === "Enter" || e.key === " ") && t.getAttribute?.("role") === "button") { e.preventDefault(); e.stopPropagation(); t.click(); }
+    }, true);
     this.root.addEventListener("keydown", this.onKey);
     this.root.addEventListener("pointerdown", (e) => { if ((e.target as HTMLElement).tagName !== "INPUT") this.root.focus({ preventScroll: true }); });
     window.setTimeout(() => this.root.focus({ preventScroll: true }), 50);
@@ -104,7 +120,7 @@ export class UniverseApp {
     this.results = h("div", "u-results", sWrap);
     this.search.addEventListener("input", () => this.renderResults());
     this.search.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") (this.results.querySelector("button") as HTMLButtonElement | null)?.click();
+      if (e.key === "Enter") (this.results.querySelector("[role=button]") as HTMLElement | null)?.click();
       if (e.key === "Escape") { this.search.value = ""; this.renderResults(); this.search.blur(); }
     });
     const tools = h("div", "u-tools", top);
@@ -338,7 +354,7 @@ export class UniverseApp {
       }
     };
     input.addEventListener("input", render);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") (list.querySelector("button") as HTMLButtonElement | null)?.click(); if (e.key === "Escape") this.closeModal(); });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") (list.querySelector("[role=button]") as HTMLElement | null)?.click(); if (e.key === "Escape") this.closeModal(); });
     render();
     this.modal.classList.add("is-open");
     window.setTimeout(() => input.focus(), 30);

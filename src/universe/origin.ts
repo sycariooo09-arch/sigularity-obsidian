@@ -124,7 +124,9 @@ export class Origin {
     this.canvas.className = "u-origin-canvas";
     this.el.appendChild(this.canvas);
 
-    const hit = document.createElement("button");
+    const hit = document.createElement("div");
+    hit.setAttribute("role", "button");
+    hit.tabIndex = 0;
     hit.className = "u-origin-core";
     hit.setAttribute("aria-label", "Enter The Origin");
     hit.addEventListener("pointerenter", () => (this.hoverTarget = 1));

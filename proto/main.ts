@@ -24,4 +24,4 @@ const open = () => notes.classList.add("is-open");
 document.querySelectorAll("[data-design]").forEach((b) => b.addEventListener("click", open));
 notes.querySelector(".d-close")!.addEventListener("click", () => notes.classList.remove("is-open"));
 const tools = document.querySelector(".u-tools");
-if (tools) { const b = document.createElement("button"); b.className = "u-btn u-icon"; b.textContent = "i"; b.title = "Design notes"; b.setAttribute("aria-label", "Design notes"); b.addEventListener("click", open); tools.appendChild(b); }
+if (tools) { const b = document.createElement("div"); b.setAttribute("role", "button"); b.tabIndex = 0; b.className = "u-btn u-icon"; b.textContent = "i"; b.title = "Design notes"; b.setAttribute("aria-label", "Design notes"); b.addEventListener("click", open); tools.appendChild(b); }

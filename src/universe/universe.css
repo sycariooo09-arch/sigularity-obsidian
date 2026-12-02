@@ -19,8 +19,8 @@
   -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; outline: none;
 }
 .u-root * { box-sizing: border-box; }
-:where(.u-root button) { all: unset; cursor: pointer; box-sizing: border-box; }
-:where(.u-root button):focus-visible { outline: 1.5px solid var(--u-gold); outline-offset: 2px; border-radius: 8px; }
+:where(.u-root [role="button"]) { cursor: pointer; box-sizing: border-box; outline: none; -webkit-user-select: none; user-select: none; }
+:where(.u-root [role="button"]):focus-visible { outline: 1.5px solid var(--u-gold); outline-offset: 2px; border-radius: 8px; }
 .u-hidden { display: none !important; }
 
 /* atom colours */

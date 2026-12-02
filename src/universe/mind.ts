@@ -194,7 +194,9 @@ export class Mind {
     this.scene.add(g);
     this.atoms.set(def.id, { def, group: g, rings, cloud: cloudP, core: coreP, pos });
 
-    const lab = document.createElement("button");
+    const lab = document.createElement("div");
+    lab.setAttribute("role", "button");
+    lab.tabIndex = 0;
     lab.className = `u-atom-label u-atom-${def.id}`;
     lab.innerHTML = `<span class="u-atom-num"></span><span class="u-atom-name"></span><span class="u-atom-count"></span>`;
     (lab.children[0] as HTMLElement).textContent = `ATOM ${def.num}`;
