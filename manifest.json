@@ -1,0 +1,9 @@
+{
+  "id": "singularity-os",
+  "name": "Singularity",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "A cinematic black hole home screen with planet navigation, quick capture, and a deep-space theme.",
+  "author": "sycariooo09-arch",
+  "isDesktopOnly": false
+}
